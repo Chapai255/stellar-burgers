@@ -289,12 +289,13 @@ test.describe('оформление заказа', () => {
       });
       expect(orderRequest.headers().authorization).toBe(mockAccessToken);
 
-      const orderNumber = page.getByRole('heading', {
+      const orderModal = getModal(page);
+      const orderNumber = orderModal.getByRole('heading', {
         name: String(mockOrderNumber),
         exact: true,
       });
       await expect(orderNumber).toBeVisible();
-      await expect(page.getByText(ORDER_ID_LABEL)).toBeVisible();
+      await expect(orderModal.getByText(ORDER_ID_LABEL)).toBeVisible();
 
       await expect(burgerConstructor.getByText(BUN_PLACEHOLDER)).toHaveCount(
         BUNS_PER_BURGER

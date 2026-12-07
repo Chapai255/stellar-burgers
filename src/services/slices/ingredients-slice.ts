@@ -5,7 +5,7 @@ import type { TIngredient, TIngredientsState } from '@utils-types';
 
 /* Загрузка стартует сразу при монтировании App, поэтому до первого ответа
    считаем, что данные уже грузятся: так страницы не мигают «нет данных». */
-const initialState: TIngredientsState = {
+export const initialState: TIngredientsState = {
   items: [],
   isLoading: true,
   error: null,

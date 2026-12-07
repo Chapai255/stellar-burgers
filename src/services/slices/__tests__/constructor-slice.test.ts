@@ -1,6 +1,7 @@
 import {
   addIngredient,
   constructorReducer,
+  initialState,
   moveIngredient,
   removeIngredient,
 } from '../constructor-slice';
@@ -13,11 +14,6 @@ const REQUEST_ID = 'test-request-id';
 const UNKNOWN_ACTION = { type: 'UNKNOWN' };
 const MISSING_ID = 'missing-id';
 const ORDER_INGREDIENT_IDS = [bun._id, main._id, bun._id];
-
-const initialState: TConstructorState = {
-  bun: null,
-  ingredients: [],
-};
 
 /* Собираем состояние через сам редьюсер, чтобы у начинок были настоящие id. */
 const buildState = (...ingredients: TIngredient[]): TConstructorState =>

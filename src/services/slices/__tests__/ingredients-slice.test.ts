@@ -1,4 +1,8 @@
-import { fetchIngredients, ingredientsReducer } from '../ingredients-slice';
+import {
+  fetchIngredients,
+  ingredientsReducer,
+  initialState,
+} from '../ingredients-slice';
 import { anotherBun, bun, main, sauce } from './fixtures';
 
 import type { TIngredientsState } from '@utils-types';
@@ -6,12 +10,6 @@ import type { TIngredientsState } from '@utils-types';
 const REQUEST_ID = 'test-request-id';
 const UNKNOWN_ACTION = { type: 'UNKNOWN' };
 const DEFAULT_ERROR_MESSAGE = 'Не удалось загрузить ингредиенты';
-
-const initialState: TIngredientsState = {
-  items: [],
-  isLoading: true,
-  error: null,
-};
 
 describe('редьюсер ingredients', () => {
   describe('неизвестный экшен', () => {
